@@ -57,17 +57,14 @@ export function GlobalHeader() {
           >
             <Image
               src="/use/logo.png"
-              alt="Decido"
-              width={42}
-              height={42}
+              alt="Decido logo"
+              width={120}
+              height={24}
               priority
-              className="h-9 w-9 rounded-xl object-contain sm:h-10 sm:w-10"
+              className="h-6 w-auto object-contain"
             />
 
             <span className="flex min-w-0 flex-col leading-tight">
-              <span className="text-base font-semibold tracking-[-0.02em] text-slate-900 sm:text-lg">
-                Decido
-              </span>
               <span className="hidden text-xs text-slate-500 sm:inline">
                 AI Decision Agent for high-involvement purchases
               </span>
