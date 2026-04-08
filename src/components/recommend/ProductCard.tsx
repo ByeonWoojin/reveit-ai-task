@@ -38,9 +38,9 @@ export function ProductCard({ id, name, summary, tags, url, selected, onSelect }
         )}
       >
         <div className="mb-4 flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Candidate {id}</p>
-            <h3 className="mt-2 text-base font-semibold text-slate-900">{name}</h3>
+            <h3 className="mt-2 break-words text-base font-semibold text-slate-900">{name}</h3>
             <p className="mt-1.5 text-sm leading-6 text-slate-500">{summary}</p>
           </div>
 
@@ -71,7 +71,7 @@ export function ProductCard({ id, name, summary, tags, url, selected, onSelect }
 
         <div className="rounded-2xl border border-slate-100 bg-slate-50/80 px-3.5 py-3 text-xs leading-5 text-slate-500">
           <span className="font-medium text-slate-700">공식 링크</span>
-          <p className="mt-1 truncate">{url}</p>
+          <p className="mt-1 break-all">{url}</p>
         </div>
 
         <div className="mt-auto">

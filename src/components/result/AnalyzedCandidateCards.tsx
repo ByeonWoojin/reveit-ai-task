@@ -28,9 +28,9 @@ export function AnalyzedCandidateCards({ items }: AnalyzedCandidateCardsProps) {
             className={item.selected ? 'border-primary/60 bg-primary/5 px-5 py-5' : 'px-5 py-5'}
           >
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-slate-500">{item.brand}</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">{item.name}</p>
+                <p className="mt-1 break-words text-sm font-semibold text-slate-900">{item.name}</p>
               </div>
               {item.selected ? (
                 <span className="rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">Best 1</span>

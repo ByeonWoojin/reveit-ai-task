@@ -6,7 +6,7 @@ interface PageShellProps {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 px-6 py-12 lg:py-16">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:py-16">
       {children}
     </div>
   );

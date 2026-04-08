@@ -48,11 +48,11 @@ export function GlobalHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-2">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <button
             type="button"
             onClick={handleLogoClick}
-            className="group inline-flex items-center gap-4 rounded-2xl border border-transparent px-2 py-1.5 text-left transition duration-200 hover:border-slate-200/80 hover:bg-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8FC]"
+            className="group inline-flex min-w-0 items-center gap-3 rounded-2xl border border-transparent px-1 py-1.5 text-left transition duration-200 hover:border-slate-200/80 hover:bg-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8FC] sm:gap-4 sm:px-2"
             aria-label="Decido 홈으로 이동"
           >
             <Image
@@ -61,20 +61,20 @@ export function GlobalHeader() {
               width={42}
               height={42}
               priority
-              className="h-10 w-10 rounded-xl object-contain"
+              className="h-9 w-9 rounded-xl object-contain sm:h-10 sm:w-10"
             />
 
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="text-base font-semibold tracking-[-0.02em] text-slate-900 sm:text-lg">
                 Decido
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="hidden text-xs text-slate-500 sm:inline">
                 AI Decision Agent for high-involvement purchases
               </span>
             </span>
           </button>
 
-          <p className="text-sm text-slate-500 sm:text-slate-600">레브잇_AI agent_변우진</p>
+          <p className="shrink-0 text-[11px] text-slate-500 sm:text-sm sm:text-slate-600">레브잇_AI agent_변우진</p>
         </div>
       </header>
 

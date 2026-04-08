@@ -113,8 +113,8 @@ export default function InputPage() {
 
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-6">
-        <header className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex w-full flex-col gap-5 sm:gap-6">
+        <header className="mb-1 flex flex-col gap-4 sm:mb-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">STEP 1</p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
@@ -132,7 +132,7 @@ export default function InputPage() {
             size="sm"
             onClick={fillRandomSelections}
             disabled={isRandomizing}
-            className="shrink-0 gap-2 px-4 py-2 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.02)] hover:shadow-sm"
+            className="w-full shrink-0 gap-2 px-4 py-2 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.02)] hover:shadow-sm sm:w-auto"
           >
             <svg
               viewBox="0 0 20 20"
@@ -171,7 +171,7 @@ export default function InputPage() {
         </FormCard>
 
         <FormCard title="예산 (선택)" description="대략적인 예산 범위를 입력하면 더 정교한 추천이 가능합니다.">
-          <div className="max-w-xs">
+          <div className="w-full max-w-xs">
             <TextInput
               value={budget}
               onChange={(e) => handleBudgetChange(e.target.value)}
@@ -203,10 +203,10 @@ export default function InputPage() {
           </div>
         </FormCard>
 
-        <div className="mt-2 flex justify-end">
+        <div className="mt-1 flex justify-stretch sm:mt-2 sm:justify-end">
           <Button
             size="lg"
-            className="min-w-[140px] px-7"
+            className="w-full px-7 sm:min-w-[140px] sm:w-auto"
             type="button"
             disabled={hasCandidate === null}
             onClick={goNext}

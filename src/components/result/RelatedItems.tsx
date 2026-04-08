@@ -20,8 +20,8 @@ export function RelatedItems({ items }: RelatedItemsProps) {
         {items.map((item) => (
           <Card key={item.name} className="flex flex-col px-4 py-4">
             <div className="mb-3">
-              <p className="text-sm font-semibold text-slate-900">{item.name}</p>
-              <p className="mt-1 text-xs text-slate-500">{item.reason}</p>
+              <p className="break-words text-sm font-semibold text-slate-900">{item.name}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">{item.reason}</p>
               <p className="mt-2 text-[11px] font-medium text-sky-700">{item.type}</p>
             </div>
           </Card>

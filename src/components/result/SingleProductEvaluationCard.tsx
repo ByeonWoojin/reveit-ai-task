@@ -14,11 +14,11 @@ type SingleProductEvaluationCardProps = {
 
 export function SingleProductEvaluationCard({ product }: SingleProductEvaluationCardProps) {
   return (
-    <Card className={product.selected ? 'border-primary/60 bg-primary/5 px-6 py-6' : 'px-6 py-6'}>
+    <Card className={product.selected ? 'border-primary/60 bg-primary/5 px-4 py-5 sm:px-6 sm:py-6' : 'px-4 py-5 sm:px-6 sm:py-6'}>
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-medium text-slate-500">{product.brand}</p>
-          <h2 className="mt-1 text-lg font-semibold text-slate-900">{product.name}</h2>
+          <h2 className="mt-1 break-words text-lg font-semibold text-slate-900">{product.name}</h2>
         </div>
         {product.selected ? (
           <span className="rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">평가 대상</span>

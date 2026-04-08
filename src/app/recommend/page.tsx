@@ -166,7 +166,7 @@ export default function RecommendPage() {
 
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-6">
+      <div className="flex w-full flex-col gap-5 sm:gap-6">
         <header>
           <p className="text-xs font-medium text-slate-500">STEP 3</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
@@ -178,7 +178,7 @@ export default function RecommendPage() {
           </p>
         </header>
 
-        <section className="rounded-3xl border border-slate-100 bg-white px-5 py-5 shadow-soft sm:px-6">
+        <section className="rounded-3xl border border-slate-100 bg-white px-4 py-5 shadow-soft sm:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-medium text-slate-500">당신의 중요 요소</p>
@@ -191,7 +191,7 @@ export default function RecommendPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-100 bg-slate-50/90 px-4 py-3 text-sm text-slate-600">
+            <div className="w-full rounded-2xl border border-slate-100 bg-slate-50/90 px-4 py-3 text-sm text-slate-600 sm:w-auto">
               <p className="font-medium text-slate-900">{selectedRecommendeds.length}개 선택됨</p>
               <p className="mt-1 text-xs text-slate-500">최대 3개 정도 선택하면 비교 결과가 더 선명합니다.</p>
             </div>
@@ -213,8 +213,8 @@ export default function RecommendPage() {
           ))}
         </section>
 
-        <div className="sticky bottom-4 z-10 mt-2">
-          <section className="rounded-3xl border border-slate-200/80 bg-white/92 px-5 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.08)] backdrop-blur sm:px-6">
+        <div className="sticky bottom-3 z-10 mt-1 sm:bottom-4 sm:mt-2">
+          <section className="rounded-3xl border border-slate-200/80 bg-white/92 px-4 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.08)] backdrop-blur sm:px-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-900">선택한 제품으로 정밀 분석을 진행합니다</p>
@@ -228,7 +228,7 @@ export default function RecommendPage() {
                 type="button"
                 disabled={selectedRecommendeds.length === 0}
                 onClick={goToAnalysis}
-                className="min-w-[190px] px-7"
+                className="w-full px-7 sm:min-w-[190px] sm:w-auto"
               >
                 {selectedRecommendeds.length > 0
                   ? `${selectedRecommendeds.length}개 제품 분석하기`

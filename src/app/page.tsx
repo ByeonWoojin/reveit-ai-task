@@ -139,9 +139,9 @@ function Step3Icon() {
 export default function LandingPage() {
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-14 lg:gap-20">
+      <div className="flex w-full flex-col gap-12 sm:gap-14 lg:gap-20">
         <section className="w-full">
-          <Card className="relative mx-auto w-full overflow-hidden rounded-[1.35rem] border border-slate-200/60 bg-white px-6 py-12 shadow-[0_22px_55px_rgba(15,23,42,0.07)] sm:px-10 sm:py-14 lg:rounded-3xl">
+          <Card className="relative mx-auto w-full overflow-hidden rounded-[1.35rem] border border-slate-200/60 bg-white px-4 py-10 shadow-[0_22px_55px_rgba(15,23,42,0.07)] sm:px-10 sm:py-14 lg:rounded-3xl">
             <HeroApplianceDecor />
 
             <div className="relative z-[1] mx-auto max-w-2xl text-center">
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 가전 결정을 끝내세요
               </h1>
 
-              <p className="mt-5 mx-auto max-w-none whitespace-nowrap text-[0.9375rem] leading-[1.65] text-slate-600 sm:text-base sm:leading-7">
+              <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.65] text-slate-600 sm:text-base sm:leading-7">
                 제품 스펙이 아닌, 당신의 생활 상황을 이해한 뒤 수많은 후보 중 최적의 선택지를 정리해
                 드립니다.
               </p>
@@ -186,8 +186,8 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="-mx-2 flex snap-x snap-mandatory gap-0 overflow-x-auto pb-3 pl-2 pr-2 pt-1 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-0 md:overflow-visible md:pb-0 md:pl-0 md:pr-0">
-            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+          <div className="-mx-1 flex snap-x snap-mandatory gap-0 overflow-x-auto pb-3 pl-1 pr-1 pt-1 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-0 md:overflow-visible md:pb-0 md:pl-0 md:pr-0">
+            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 1</span>
@@ -202,7 +202,7 @@ export default function LandingPage() {
 
             <StepConnector />
 
-            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 2</span>
@@ -217,7 +217,7 @@ export default function LandingPage() {
 
             <StepConnector />
 
-            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 3</span>

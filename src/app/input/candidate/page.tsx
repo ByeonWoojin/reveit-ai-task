@@ -109,7 +109,7 @@ export default function CandidatePage() {
 
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-6">
+      <div className="flex w-full flex-col gap-5 sm:gap-6">
         <header className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">STEP 2</p>
@@ -122,7 +122,7 @@ export default function CandidatePage() {
             variant="ghost"
             size="sm"
             onClick={fillSampleLinks}
-            className="shrink-0 gap-2 self-start border-sky-200/80 bg-sky-50/80 px-4 py-2 text-sm text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.02)] hover:-translate-y-[1px] hover:border-sky-300 hover:bg-sky-100/80 hover:text-slate-900 hover:shadow-sm"
+            className="w-full shrink-0 gap-2 self-start border-sky-200/80 bg-sky-50/80 px-4 py-2 text-sm text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.02)] hover:-translate-y-[1px] hover:border-sky-300 hover:bg-sky-100/80 hover:text-slate-900 hover:shadow-sm sm:w-auto"
           >
             <svg
               viewBox="0 0 20 20"
@@ -162,13 +162,13 @@ export default function CandidatePage() {
                 + 제품 추가
               </button>
             )}
-            <p className="text-xs text-sky-700">`임의로 링크 넣기`를 누르면 현재 카테고리에 맞는 테스트용 공식 링크가 자동 입력됩니다.</p>
-            <p className="text-[11px] text-slate-400">삼성(samsung.com) 또는 LG(lge.co.kr) 공식 제품 URL을 최대 5개까지 비교할 수 있습니다.</p>
+            <p className="text-xs leading-5 text-sky-700">`임의로 링크 넣기`를 누르면 현재 카테고리에 맞는 테스트용 공식 링크가 자동 입력됩니다.</p>
+            <p className="text-[11px] leading-5 text-slate-400">삼성(samsung.com) 또는 LG(lge.co.kr) 공식 제품 URL을 최대 5개까지 비교할 수 있습니다.</p>
           </div>
         </FormCard>
 
-        <div className="mt-2 flex justify-end">
-          <Button size="lg" className="min-w-[160px]" type="button" disabled={!canSubmit} onClick={submit}>
+        <div className="mt-1 flex justify-stretch sm:mt-2 sm:justify-end">
+          <Button size="lg" className="w-full sm:min-w-[160px] sm:w-auto" type="button" disabled={!canSubmit} onClick={submit}>
             분석하기
           </Button>
         </div>

@@ -27,14 +27,14 @@ export function ResultSummaryCard({ badge, summary, decisionConfidence }: Result
   const visibleReasons = dedupeReasons(summary.reasons, 3);
 
   return (
-    <Card className="flex flex-col gap-4 px-6 py-6 md:px-8 md:py-7">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <Card className="flex flex-col gap-4 px-4 py-5 sm:px-6 sm:py-6 md:px-8 md:py-7">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div
           className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${BADGE_STYLES[badge.type]}`}
         >
           {badge.label}
         </div>
-        <p className="text-xs text-slate-500">입력하신 생활 상황과 후보 제품을 종합적으로 분석한 결과입니다.</p>
+        <p className="text-xs leading-5 text-slate-500">입력하신 생활 상황과 후보 제품을 종합적으로 분석한 결과입니다.</p>
       </div>
 
       <div>

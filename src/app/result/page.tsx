@@ -89,7 +89,7 @@ export default function ResultPage() {
 
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-6 pb-10">
+      <div className="flex w-full flex-col gap-5 pb-10 sm:gap-6">
         {state === 'loading' && (
           <div className="space-y-4">
             <AnalysisLoadingCard />
@@ -156,7 +156,7 @@ export default function ResultPage() {
 
             <RelatedItems items={data.addons} />
 
-            <section className="rounded-3xl border border-slate-200/80 bg-white px-5 py-5 shadow-soft sm:px-6">
+            <section className="rounded-3xl border border-slate-200/80 bg-white px-4 py-5 shadow-soft sm:px-6">
               <div className="flex flex-col gap-4">
                 <div>
                   <h2 className="text-base font-semibold text-slate-900">다음 단계</h2>
