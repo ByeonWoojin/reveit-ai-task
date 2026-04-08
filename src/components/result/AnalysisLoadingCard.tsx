@@ -1,7 +1,8 @@
 const LOADING_STEPS = [
   '상품 정보를 불러오는 중입니다',
   '핵심 스펙을 정리하고 있습니다',
-  '사용자 조건에 맞춰 분석 중입니다'
+  '규칙 기반 점수를 계산하고 있습니다',
+  'AI가 최종 판단 설명을 정리하고 있습니다'
 ] as const;
 
 export function AnalysisLoadingCard() {

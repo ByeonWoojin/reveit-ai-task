@@ -6,6 +6,7 @@ import { Card } from '../components/ui/Card';
 function HeroApplianceDecor() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Light scan grid */}
       <div
         className="absolute -left-1/4 top-1/2 h-[140%] w-[150%] -translate-y-1/2 opacity-[0.07]"
         style={{
@@ -14,11 +15,10 @@ function HeroApplianceDecor() {
           backgroundSize: '48px 48px'
         }}
       />
-
+      {/* Fridge — line art */}
       <svg
         viewBox="0 0 120 200"
-        className="absolute -left-4 bottom-2 h-44 w-[7.5rem] text-slate-400/25 sm:left-4 sm:h-52 sm:w-[8.5rem]"
-        fill="none"
+        className="absolute -left-4 bottom-2 h-40 w-[9rem] text-slate-400/25 sm:left-4 sm:h-52 sm:w-[8.5rem]" fill="none"
         stroke="currentColor"
         strokeWidth="1.25"
         strokeLinecap="round"
@@ -30,7 +30,7 @@ function HeroApplianceDecor() {
         <circle cx="74" cy="120" r="2.5" className="text-sky-400/40" fill="currentColor" stroke="none" />
         <path d="M88 38h8M88 46h8" className="text-sky-400/35" strokeWidth="1.5" />
       </svg>
-
+      {/* Washer */}
       <svg
         viewBox="0 0 140 160"
         className="absolute -right-6 bottom-0 h-40 w-[9rem] text-slate-400/22 sm:right-2 sm:h-48 sm:w-[10rem]"
@@ -46,7 +46,7 @@ function HeroApplianceDecor() {
         <circle cx="56" cy="41" r="2" className="text-sky-400/45" fill="currentColor" stroke="none" />
         <path d="M96 38v6M102 41h-8" className="text-sky-400/35" strokeWidth="1.5" />
       </svg>
-
+      {/* Floating data points */}
       <div className="absolute left-[18%] top-[22%] h-1.5 w-1.5 rounded-full bg-sky-400/35 shadow-[0_0_0_6px_rgba(56,189,248,0.08)]" />
       <div className="absolute right-[22%] top-[30%] h-1 w-1 rounded-full bg-sky-400/40" />
       <div className="absolute left-[42%] bottom-[28%] h-2 w-2 rounded-full border border-sky-300/25 bg-sky-200/20" />
@@ -60,7 +60,7 @@ function StepConnector() {
       className="flex w-8 shrink-0 items-center justify-center self-center text-slate-300 sm:w-10 md:w-12"
       aria-hidden
     >
-      <span className="hidden text-xl font-light leading-none tracking-tight text-slate-400 md:inline">→</span>
+      <span className="hidden md:inline text-xl font-light leading-none tracking-tight text-slate-400">→</span>
       <span className="flex flex-col gap-1 md:hidden">
         <span className="h-1 w-1 rounded-full bg-slate-300" />
         <span className="h-1 w-1 rounded-full bg-slate-200" />
@@ -72,15 +72,7 @@ function StepConnector() {
 
 function Step1Icon() {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      className="h-11 w-11 text-slate-800"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg viewBox="0 0 48 48" className="h-11 w-11 text-slate-800" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M10 22h28v18a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V22Z" />
       <path d="M16 22V12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10" />
       <path d="M14 34h20" />
@@ -94,14 +86,7 @@ function Step1Icon() {
 
 function Step2Icon() {
   return (
-    <svg
-      viewBox="0 0 56 48"
-      className="h-11 w-14 text-slate-800"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    >
+    <svg viewBox="0 0 56 48" className="h-11 w-14 text-slate-800" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
       <rect x="4" y="8" width="14" height="34" rx="2" />
       <line x1="4" y1="20" x2="18" y2="20" />
       <circle cx="9" cy="14" r="1.2" fill="#38bdf8" stroke="none" opacity="0.85" />
@@ -116,15 +101,7 @@ function Step2Icon() {
 
 function Step3Icon() {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      className="h-11 w-11 text-slate-800"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg viewBox="0 0 48 48" className="h-11 w-11 text-slate-800" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M14 10h26v28H14V10Z" />
       <path d="M18 16h18M18 22h12M18 28h16" />
       <path d="M18 34h8" className="text-sky-500/90" />
@@ -139,23 +116,19 @@ function Step3Icon() {
 export default function LandingPage() {
   return (
     <PageShell>
-      <div className="flex w-full flex-col gap-12 sm:gap-14 lg:gap-20">
+      <div className="flex w-full flex-col gap-14 lg:gap-20">
+        {/* Hero — centered white module (survey-style) */}
         <section className="w-full">
-          <Card className="relative mx-auto w-full overflow-hidden rounded-[1.35rem] border border-slate-200/60 bg-white px-4 py-10 shadow-[0_22px_55px_rgba(15,23,42,0.07)] sm:px-10 sm:py-14 lg:rounded-3xl">
+          {/* max-w-3xl을 제거하고 w-full을 유지하여 하단 섹션과 너비를 맞춤 */}
+          <Card className="relative mx-auto w-full overflow-hidden rounded-[1.35rem] border border-slate-200/60 bg-white px-6 py-12 shadow-[0_22px_55px_rgba(15,23,42,0.07)] sm:px-10 sm:py-14 lg:rounded-3xl">
             <HeroApplianceDecor />
-
-            <div className="relative z-[1] mx-auto max-w-2xl text-center">
+            <div className="relative z-[1] mx-auto max-w-none text-center">
               <h1 className="text-[1.65rem] font-bold leading-snug tracking-[-0.03em] text-slate-950 sm:text-3xl sm:leading-tight lg:text-[2rem]">
-                3분 안에 나에게 맞는
-                <br />
-                가전 결정을 끝내세요
+                3분 안에 나에게 맞는 가전 결정을 도와주는 AI
               </h1>
-
-              <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.65] text-slate-600 sm:text-base sm:leading-7">
-                제품 스펙이 아닌, 당신의 생활 상황을 이해한 뒤 수많은 후보 중 최적의 선택지를 정리해
-                드립니다.
-              </p>
-
+              <p className="mx-auto mt-5 max-w-[680px] text-[0.9375rem] leading-[1.65] text-slate-600 sm:text-base sm:leading-7 lg:whitespace-nowrap">
+                제품 스펙이 아닌, 당신의 생활 상황을 이해한 뒤 수많은 후보 중 최적의 선택지를 정리해 드립니다.
+              </p>  
               <div className="mt-9 flex flex-col items-center gap-3">
                 <Link href="/input" className="inline-block">
                   <Button
@@ -165,15 +138,15 @@ export default function LandingPage() {
                     시작하기
                   </Button>
                 </Link>
-
                 <p className="max-w-md px-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-[0.9375rem]">
-                  설문과 후보 입력만으로, 비교·분석 리포트까지 한 번에 이어집니다.
+                  설문과 후보 입력만으로, 비교·분석 리포트를 바로 받아보세요.
                 </p>
               </div>
             </div>
           </Card>
         </section>
 
+        {/* Process steps — horizontal scroll + connectors */}
         <section className="w-full">
           <div className="mb-8 px-1 text-center sm:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">Process</p>
@@ -181,13 +154,12 @@ export default function LandingPage() {
               입력부터 추천까지, 한 흐름으로 이어집니다
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-              비교를 많이 보여주는 도구가 아니라, 지금 내 상황에서 무엇을 사야 하는지 결정하게 만드는
-              흐름입니다.
+              비교를 많이 보여주는 도구가 아니라, 지금 내 상황에서 무엇을 사야 하는지 결정하게 만드는 흐름입니다.
             </p>
           </div>
 
-          <div className="-mx-1 flex snap-x snap-mandatory gap-0 overflow-x-auto pb-3 pl-1 pr-1 pt-1 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-0 md:overflow-visible md:pb-0 md:pl-0 md:pr-0">
-            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+          <div className="-mx-2 flex snap-x snap-mandatory gap-0 overflow-x-auto pb-3 pl-2 pr-2 pt-1 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-0 md:overflow-visible md:pb-0 md:pl-0 md:pr-0">
+            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 1</span>
@@ -202,7 +174,7 @@ export default function LandingPage() {
 
             <StepConnector />
 
-            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 2</span>
@@ -217,7 +189,7 @@ export default function LandingPage() {
 
             <StepConnector />
 
-            <div className="flex min-w-[88%] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
+            <div className="flex min-w-[85vw] max-w-[20rem] flex-none snap-center sm:min-w-[min(100%,18.5rem)] md:min-w-0 md:max-w-none">
               <Card className="flex h-full min-h-[220px] w-full flex-col px-5 py-6 shadow-[0_16px_40px_rgba(15,23,42,0.05)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-600">STEP 3</span>
@@ -231,6 +203,7 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/* Progress dots — mobile hint */}
           <div className="mt-2 flex justify-center gap-1.5 sm:hidden" aria-hidden>
             <span className="h-1 w-5 rounded-full bg-sky-400/50" />
             <span className="h-1 w-2 rounded-full bg-slate-200" />

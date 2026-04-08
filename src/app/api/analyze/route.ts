@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { analyzeApplianceScenario, buildAIRequestPayload } from '../../../lib/openai';
+import { analyzeApplianceScenario } from '../../../lib/analyze';
 import type { CandidateErrorItem, EnrichedCandidate, OfficialProductCandidate, TextCandidate } from '../../../lib/candidateTypes';
 import { enrichCandidates } from '../../../lib/enrichCandidates';
 
@@ -92,16 +92,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const aiRequestPayload = buildAIRequestPayload({
-      userProfile: body.userProfile,
-      candidates: validCandidates
-    });
-    console.log('[analyze-api] ai-request-payload', aiRequestPayload);
-
     const result = await analyzeApplianceScenario({
       userProfile: body.userProfile,
       candidates: validCandidates,
-      onRawResponse: (raw) => console.log('[analyze-api] ai-response', raw)
+      onRawResponse: (raw) => {
+        if (process.env.NODE_ENV !== 'production') {
+          console.log('[analyze-api] rule-analysis-preview', raw);
+        }
+      }
     });
 
     return NextResponse.json({

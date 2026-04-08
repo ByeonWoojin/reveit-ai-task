@@ -75,7 +75,7 @@ export default function ResultPage() {
   const purchaseTarget = selectedCandidate?.input || selectedCandidate?.url || null;
   const comparisonColumns = data?.analyzedCandidates.map((candidate) => ({
     candidateId: candidate.candidateId,
-    label: candidate.selected ? `${candidate.name} (추천)` : candidate.name,
+    label: candidate.selected ? `${candidate.displayName} (추천)` : candidate.displayName,
     selected: candidate.selected
   })) ?? [];
 

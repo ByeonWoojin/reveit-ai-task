@@ -1,5 +1,6 @@
 import type { CandidateErrorItem, EnrichedCandidate, OfficialProductCandidate, TextCandidate } from './candidateTypes';
 import { selectDistinctReasons } from './reasons';
+import { cleanProductName } from './displayName';
 
 type UserProfile = {
   category?: string;
@@ -22,15 +23,16 @@ type ComparisonValue = {
   value: string;
 };
 
-type ComparisonRow = {
+export type ComparisonRow = {
   label: string;
   values: ComparisonValue[];
 };
 
-type AnalyzedCandidateCard = {
+export type AnalyzedCandidateCard = {
   candidateId: string;
   brand: string;
   name: string;
+  displayName: string;
   modelName: string;
   priceText: string;
   shortSummary: string;
@@ -38,6 +40,9 @@ type AnalyzedCandidateCard = {
   selected: boolean;
   input?: string;
   url?: string;
+  fitExplanation?: string;
+  pros?: string[];
+  cons?: string[];
 };
 
 type BaseNormalizedCandidate = {
@@ -133,6 +138,7 @@ type ScoredCandidate = {
 };
 
 export type AnalysisResult = {
+  recommendedCandidateId?: string | null;
   decision_status: 'SUCCESS' | 'INSUFFICIENT_DATA';
   badge: {
     label: '추천' | '조건부 추천';
@@ -142,6 +148,8 @@ export type AnalysisResult = {
     name: string;
     headline: string;
     reasons: string[];
+    recommendedReason?: string;
+    comparisonSummary?: string;
   };
   cta: {
     decisionConfidence: string;
@@ -158,10 +166,47 @@ export type AnalysisResult = {
     type: AddonType;
   }>;
   analyzedCandidates: AnalyzedCandidateCard[];
+  meta?: {
+    aiUsed: boolean;
+    aiStatus: 'success' | 'skipped_no_key' | 'fallback_rule_based' | 'error';
+    aiModel: string | null;
+  };
 };
 
 export type AnalyzeApiResponse = AnalysisResult & {
   failedItems: CandidateErrorItem[];
+};
+
+export type RuleAnalysisCandidateContext = {
+  candidateId: string;
+  brand: string;
+  name: string;
+  modelName: string;
+  priceText: string;
+  shortSummary: string;
+  scoreSummary: string;
+  environmentNotes: string[];
+  scores: {
+    totalScore: number;
+    coreScore: number;
+    energyScore: number;
+    budgetScore: number;
+    priorityScore: number;
+    environmentScore: number;
+    penaltyScore: number;
+    hardFiltered: boolean;
+    hasCriticalData: boolean;
+  };
+  normalizedSpecs: Record<string, string | number | boolean | null>;
+};
+
+export type RuleAnalysisContext = {
+  userProfile: UserProfile;
+  category: SupportedCategory | null;
+  comparisonMode: ComparisonMode;
+  comparisonTable: ComparisonRow[];
+  selectedId: string | null;
+  candidates: RuleAnalysisCandidateContext[];
 };
 
 type AddonDefinition = { name: string; type: AddonType };
@@ -715,6 +760,7 @@ function buildAnalyzedCandidateCards(candidates: ScoredCandidate[], selectedId: 
     candidateId: item.candidate.candidateId,
     brand: item.candidate.brand,
     name: item.candidate.name,
+    displayName: cleanProductName(item.candidate.name),
     modelName: item.candidate.modelName,
     priceText: item.candidate.priceText,
     shortSummary: buildShortSummary(item.candidate),
@@ -725,8 +771,118 @@ function buildAnalyzedCandidateCards(candidates: ScoredCandidate[], selectedId: 
   }));
 }
 
+function toAiSpecRecord(candidate: NormalizedCandidate): Record<string, string | number | boolean | null> {
+  const base: Record<string, string | number | boolean | null> = {
+    category: candidate.category,
+    brand: candidate.brand,
+    modelName: candidate.modelName,
+    priceText: candidate.priceText,
+    energyGradeText: candidate.energyGradeText,
+    sizeText: candidate.sizeText,
+    installWidth: candidate.installWidth,
+    installDepth: candidate.installDepth,
+    installHeight: candidate.installHeight
+  };
+
+  if (candidate.category === 'washer_dryer') {
+    return {
+      ...base,
+      capacityKg: candidate.capacityKg,
+      laundryType: candidate.laundryType,
+      noiseText: candidate.noiseText,
+      vibrationFeature: candidate.vibrationFeature
+    };
+  }
+
+  if (candidate.category === 'fridge') {
+    return {
+      ...base,
+      capacityL: candidate.capacityL,
+      fridgeType: candidate.fridgeType,
+      doorFeature: candidate.doorFeature,
+      coolingFeature: candidate.coolingFeature
+    };
+  }
+
+  if (candidate.category === 'tv') {
+    return {
+      ...base,
+      sizeInch: candidate.sizeInch,
+      resolution: candidate.resolution,
+      panelType: candidate.panelType,
+      refreshRate: candidate.refreshRate,
+      smartFeature: candidate.smartFeature,
+      hdmiPorts: candidate.hdmiPorts,
+      soundFeature: candidate.soundFeature
+    };
+  }
+
+  if (candidate.category === 'robot_vacuum') {
+    return {
+      ...base,
+      suctionPower: candidate.suctionPower,
+      batteryTime: candidate.batteryTime,
+      mappingType: candidate.mappingType,
+      mopFeature: candidate.mopFeature,
+      dustStation: candidate.dustStation,
+      noiseText: candidate.noiseText,
+      thresholdHeight: candidate.thresholdHeight,
+      cliffSensor: candidate.cliffSensor
+    };
+  }
+
+  return {
+    ...base,
+    coolingCapacity: candidate.coolingCapacity,
+    airConditionerType: candidate.airConditionerType,
+    inverter: candidate.inverter,
+    coverageArea: candidate.coverageArea,
+    installType: candidate.installType
+  };
+}
+
+function buildRuleAnalysisContext(
+  userProfile: UserProfile,
+  category: SupportedCategory | null,
+  comparisonMode: ComparisonMode,
+  comparisonTable: ComparisonRow[],
+  selectedId: string | null,
+  candidates: ScoredCandidate[]
+): RuleAnalysisContext {
+  return {
+    userProfile,
+    category,
+    comparisonMode,
+    comparisonTable,
+    selectedId,
+    candidates: candidates.map((item) => ({
+      candidateId: item.candidate.candidateId,
+      brand: item.candidate.brand,
+      name: item.candidate.name,
+      modelName: item.candidate.modelName,
+      priceText: item.candidate.priceText,
+      shortSummary: buildShortSummary(item.candidate),
+      scoreSummary: item.summaryReason,
+      environmentNotes: item.environmentNotes,
+      scores: {
+        totalScore: item.totalScore,
+        coreScore: item.coreScore,
+        energyScore: item.energyScore,
+        budgetScore: item.budgetScore,
+        priorityScore: item.priorityScore,
+        environmentScore: item.environmentScore,
+        penaltyScore: item.penaltyScore,
+        hardFiltered: item.hardFiltered,
+        hasCriticalData: item.hasCriticalData
+      },
+      normalizedSpecs: toAiSpecRecord(item.candidate)
+    }))
+  };
+}
+
 function rowValue(candidate: NormalizedCandidate, label: string): string {
   if (label === '브랜드') return candidate.brand;
+  if (label === '제품명') return cleanProductName(candidate.name);
   if (label === '모델명') return candidate.modelName;
   if (label === '가격') return candidate.priceText;
   if (label === '에너지') return candidate.energyGradeText;
@@ -775,22 +931,35 @@ function rowValue(candidate: NormalizedCandidate, label: string): string {
 }
 
 function getComparisonLabels(category: SupportedCategory): string[] {
-  if (category === 'washer_dryer') return ['브랜드', '모델명', '용량', '타입', '에너지', '소음', '진동 완화', '가격', '크기'];
-  if (category === 'fridge') return ['브랜드', '모델명', '용량', '타입', '도어 기능', '냉각 기능', '에너지', '설치 깊이', '가격', '크기'];
-  if (category === 'tv') return ['브랜드', '모델명', '크기(인치)', '해상도', '패널', '주사율', 'HDMI', '가격', '크기'];
-  if (category === 'robot_vacuum') return ['브랜드', '모델명', '흡입력', '배터리', '맵핑', '물걸레', '자동 비움', '소음', '가격'];
-  return ['브랜드', '모델명', '냉방능력', '타입', '인버터', '에너지', '면적', '설치 타입', '가격', '크기'];
+  if (category === 'washer_dryer') return ['브랜드', '제품명', '모델명', '용량', '타입', '소음', '가격'];
+  if (category === 'fridge') return ['브랜드', '제품명', '모델명', '용량', '타입', '설치 깊이', '가격', '에너지'];
+  if (category === 'tv') return ['브랜드', '제품명', '모델명', '크기(인치)', '해상도', '패널', '주사율', '가격'];
+  if (category === 'robot_vacuum') return ['브랜드', '제품명', '모델명', '흡입력', '맵핑', '물걸레', '자동 비움', '가격'];
+  return ['브랜드', '제품명', '모델명', '타입', '면적', '인버터', '에너지', '가격'];
+}
+
+function shouldKeepComparisonRow(label: string, values: string[]): boolean {
+  const normalized = values.map((value) => value.trim());
+  const available = normalized.filter((value) => value && value !== '확인 불가');
+
+  if (label === '브랜드' || label === '제품명' || label === '모델명' || label === '가격') {
+    return available.length > 0;
+  }
+
+  return available.length > 0;
 }
 
 function buildComparisonTable(category: SupportedCategory, candidates: ScoredCandidate[]): ComparisonRow[] {
   if (candidates.length <= 1) return [];
-  return getComparisonLabels(category).map((label) => ({
-    label,
-    values: candidates.map((item) => ({
-      candidateId: item.candidate.candidateId,
-      value: rowValue(item.candidate, label)
+  return getComparisonLabels(category)
+    .map((label) => ({
+      label,
+      values: candidates.map((item) => ({
+        candidateId: item.candidate.candidateId,
+        value: rowValue(item.candidate, label)
+      }))
     }))
-  }));
+    .filter((row) => shouldKeepComparisonRow(row.label, row.values.map((value) => value.value)));
 }
 
 function pushUnique(target: string[], message: string) {
@@ -1145,11 +1314,11 @@ export function buildAIRequestPayload(input: { userProfile: unknown; candidates:
   };
 }
 
-export async function analyzeApplianceScenario(input: {
+export async function analyzeRuleBasedScenario(input: {
   userProfile: unknown;
   candidates: EnrichedCandidate[];
   onRawResponse?: (raw: string) => void;
-}): Promise<AnalyzeApiResponse> {
+}): Promise<{ result: AnalyzeApiResponse; context: RuleAnalysisContext }> {
   const userProfile = normalizeUserProfile(input.userProfile);
   const category = supportsCategory(userProfile.category) ? userProfile.category : null;
   const validCandidates = input.candidates.filter((candidate): candidate is OfficialProductCandidate | TextCandidate => {
@@ -1157,7 +1326,8 @@ export async function analyzeApplianceScenario(input: {
   });
 
   if (!category || validCandidates.length === 0) {
-    return {
+    const result: AnalyzeApiResponse = {
+      recommendedCandidateId: null,
       decision_status: 'SUCCESS',
       badge: { label: '추천', type: 'primary' },
       summary: {
@@ -1180,7 +1350,23 @@ export async function analyzeApplianceScenario(input: {
       },
       addons: [],
       analyzedCandidates: [],
-      failedItems: []
+      failedItems: [],
+      meta: {
+        aiUsed: false,
+        aiStatus: 'fallback_rule_based',
+        aiModel: null
+      }
+    };
+    return {
+      result,
+      context: {
+        userProfile,
+        category,
+        comparisonMode: 'single',
+        comparisonTable: [],
+        selectedId: null,
+        candidates: []
+      }
     };
   }
 
@@ -1199,6 +1385,7 @@ export async function analyzeApplianceScenario(input: {
   const decisionStatus: AnalysisResult['decision_status'] = 'SUCCESS';
   const analyzedCandidates = buildAnalyzedCandidateCards(ordered, selectedId);
   const comparisonTable = buildComparisonTable(category, ordered);
+  const context = buildRuleAnalysisContext(userProfile, category, comparisonMode, comparisonTable, selectedId, ordered);
   const payloadPreview = {
     category,
     scored: ordered.map((item) => ({
@@ -1211,7 +1398,8 @@ export async function analyzeApplianceScenario(input: {
   };
   input.onRawResponse?.(JSON.stringify(payloadPreview));
 
-  return {
+  const result: AnalyzeApiResponse = {
+    recommendedCandidateId: selectedId,
     decision_status: decisionStatus,
     badge: {
       label: '추천',
@@ -1235,6 +1423,22 @@ export async function analyzeApplianceScenario(input: {
     },
     addons: buildAddons(category, recommended, userProfile),
     analyzedCandidates,
-    failedItems: []
+    failedItems: [],
+    meta: {
+      aiUsed: false,
+      aiStatus: 'fallback_rule_based',
+      aiModel: null
+    }
   };
+
+  return { result, context };
+}
+
+export async function analyzeApplianceScenario(input: {
+  userProfile: unknown;
+  candidates: EnrichedCandidate[];
+  onRawResponse?: (raw: string) => void;
+}): Promise<AnalyzeApiResponse> {
+  const { result } = await analyzeRuleBasedScenario(input);
+  return result;
 }

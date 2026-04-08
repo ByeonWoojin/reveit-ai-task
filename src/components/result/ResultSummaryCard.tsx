@@ -10,6 +10,8 @@ interface ResultSummaryCardProps {
     name: string;
     headline: string;
     reasons: string[];
+    recommendedReason?: string;
+    comparisonSummary?: string;
   };
   decisionConfidence: string;
 }
@@ -47,6 +49,18 @@ export function ResultSummaryCard({ badge, summary, decisionConfidence }: Result
             </li>
           ))}
         </ol>
+        {summary.recommendedReason ? (
+          <div className="mt-4 rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-700">추천 이유</p>
+            <p className="mt-1 text-sm leading-6 text-slate-700">{summary.recommendedReason}</p>
+          </div>
+        ) : null}
+        {summary.comparisonSummary ? (
+          <div className="mt-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">후보 비교 해석</p>
+            <p className="mt-1 text-sm leading-6 text-slate-700">{summary.comparisonSummary}</p>
+          </div>
+        ) : null}
         {supportMessage ? (
           <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700">{supportMessage}</p>
         ) : null}

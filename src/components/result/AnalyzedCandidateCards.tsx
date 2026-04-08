@@ -4,11 +4,13 @@ type CandidateCard = {
   candidateId: string;
   brand: string;
   name: string;
+  displayName: string;
   modelName: string;
   priceText: string;
   shortSummary: string;
   scoreSummary: string;
   selected: boolean;
+  fitExplanation?: string;
 };
 
 type AnalyzedCandidateCardsProps = {
@@ -30,7 +32,9 @@ export function AnalyzedCandidateCards({ items }: AnalyzedCandidateCardsProps) {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-medium text-slate-500">{item.brand}</p>
-                <p className="mt-1 break-words text-sm font-semibold text-slate-900">{item.name}</p>
+                <p className="mt-1 break-words text-sm font-semibold text-slate-900 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
+                  {item.displayName}
+                </p>
               </div>
               {item.selected ? (
                 <span className="rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">Best 1</span>
@@ -53,6 +57,12 @@ export function AnalyzedCandidateCards({ items }: AnalyzedCandidateCardsProps) {
                 <dt className="text-xs text-slate-500">판단 포인트</dt>
                 <dd>{item.scoreSummary}</dd>
               </div>
+              {item.fitExplanation ? (
+                <div>
+                  <dt className="text-xs text-slate-500">AI 해석</dt>
+                  <dd>{item.fitExplanation}</dd>
+                </div>
+              ) : null}
             </dl>
           </Card>
         ))}

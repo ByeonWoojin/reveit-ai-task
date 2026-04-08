@@ -53,7 +53,10 @@ export function ComparisonTable({ columns, rows }: ComparisonTableProps) {
             >
               <span>비교 항목</span>
               {columns.map((column) => (
-                <span key={column.candidateId} className={column.selected ? 'text-slate-900' : undefined}>
+                <span
+                  key={column.candidateId}
+                  className={`[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden ${column.selected ? 'text-slate-900' : ''}`}
+                >
                   {column.label}
                 </span>
               ))}
