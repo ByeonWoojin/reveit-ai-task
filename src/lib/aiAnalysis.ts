@@ -52,7 +52,8 @@ function buildPrompt(input: {
       comparisonMode: input.ruleResult.detail.comparisonMode
     },
     candidates: input.ruleContext.candidates,
-    comparisonTable: input.ruleContext.comparisonTable
+    comparisonTable: input.ruleContext.comparisonTable,
+    interpretationGuide: '각 후보에는 interpretation.label, interpretation.summary, interpretation.pros, interpretation.cons가 포함되어 있으며, 이는 기존 규칙 기반 threshold를 생활 언어로 풀어 쓴 해석값이다. AI는 이 해석값을 우선 참고해 과장 없이 정리해야 한다.'
   };
 
   return JSON.stringify(payload, null, 2);
@@ -145,6 +146,8 @@ export async function generateAIAnalysis(input: {
             '작성 규칙:',
             '- 사용자 입력값 전체를 반영할 것',
             '- 후보별 정규화 스펙과 규칙 기반 점수 정보를 참고할 것',
+            '- 후보별 interpretation 필드가 있으면 이를 우선 참고해 생활 언어로 정리할 것',
+            '- 용량, 크기, 면적 해석은 interpretation의 표현 강도를 크게 벗어나지 말 것',
             '- summary는 한두 문장으로 전체 추천 결론을 요약할 것',
             '- recommendedProductId는 반드시 실제 후보 ID 중 하나로 채울 것',
             '- recommendedReason은 왜 1순위인지 명확히 설명할 것',
